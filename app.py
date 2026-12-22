@@ -43,13 +43,13 @@ name = st.text_input("👤 Cтуденттер аты-жөні")
 col1, col2, col3 = st.columns(3)
 
 with col1:
-    math = st.slider("📐 Математика", 0, 100, 50)
+    math = st.slider("📐 Матем", 0, 100, 50)
 
 with col2:
     python = st.slider("🐍 Python", 0, 100, 50)
 
 with col3:
-    web = st.slider("🌐 Web", 0, 100, 50)
+    web = st.slider("🌐 Web-сайт", 0, 100, 50)
 
 if st.button("🚀 Нәтижесі"):
     if not name.strip():
