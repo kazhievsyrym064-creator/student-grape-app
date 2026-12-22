@@ -51,9 +51,9 @@ with col2:
 with col3:
     web = st.slider("🌐 Web", 0, 100, 50)
 
-if st.button("🚀 Нәтижені есептеу"):
+if st.button("🚀 Нәтижесі"):
     if not name.strip():
-        st.warning("Аты-жөніңізді енгізіңіз!")
+        st.warning("Аты-жөніңізді енгізіңіз")
     else:
         average = (math + python + web) / 3
 
