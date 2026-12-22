@@ -34,7 +34,7 @@ h1, h2, h3, p, label {
 </style>
 """, unsafe_allow_html=True)
 
-st.title("🎓 Student Dashboard 2.0_Syrym")
+st.title("🎓 Student Dashboard 2.0_Elnur")
 st.write("Біліміңді бағала, болашағыңды қалыптастыр!")
 st.divider()
 
