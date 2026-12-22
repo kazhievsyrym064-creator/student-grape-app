@@ -1,41 +1,83 @@
 import streamlit as st
 
 st.set_page_config(
-    page_title="Студент үлгерімі",
-    page_icon="🎓"
+    page_title="Student Dashboard",
+    page_icon="🎓",
+    layout="wide"
 )
 
-st.title("Студенттің орташа бағасын есептеу")
-st.write("Үш пән бойынша бағаларыңызды енгізіңіз.")
+st.markdown("""
+<style>
+.stApp {
+    background: linear-gradient(135deg, #10182b, #25234e);
+    color: white;
+}
+h1, h2, h3, p, label {
+    color: white !important;
+}
+.stButton > button {
+    background: linear-gradient(90deg, #6366f1, #9333ea);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    padding: 15px;
+    width: 100%;
+    font-size: 18px;
+}
+.stButton > button:hover {
+    color: white;
+    background: #7c3aed;
+}
+[data-testid="stMetricValue"] {
+    color: #a5b4fc;
+}
+</style>
+""", unsafe_allow_html=True)
 
-name = st.text_input("Студенттің аты-жөні")
+st.title("🎓 Student Dashboard 2.0")
+st.write("Біліміңді бағала, болашағыңды қалыптастыр!")
+st.divider()
 
-math_grade = st.number_input(
-    "Математика бағасы", min_value=0, max_value=100, value=0
-)
+name = st.text_input("👤 Студенттің аты-жөні")
 
-python_grade = st.number_input(
-    "Python бағасы", min_value=0, max_value=100, value=0
-)
+col1, col2, col3 = st.columns(3)
 
-web_grade = st.number_input(
-    "Web бағдарламалау бағасы", min_value=0, max_value=100, value=0
-)
+with col1:
+    math = st.slider("📐 Математика", 0, 100, 50)
 
-if st.button("Орташа балды есептеу"):
-    if name.strip() == "":
-        st.warning("Аты-жөніңізді енгізіңіз.")
+with col2:
+    python = st.slider("🐍 Python", 0, 100, 50)
+
+with col3:
+    web = st.slider("🌐 Web", 0, 100, 50)
+
+if st.button("🚀 Нәтижені есептеу"):
+    if not name.strip():
+        st.warning("Аты-жөніңізді енгізіңіз!")
     else:
-        average = (math_grade + python_grade + web_grade) / 3
+        average = (math + python + web) / 3
 
-        st.subheader(f"Нәтиже: {name}")
+        st.divider()
+        st.subheader(f"👤 Студент: {name}")
         st.metric("Орташа балл", f"{average:.2f}")
+        st.progress(average / 100)
 
         if average >= 85:
-            st.success("Өте жақсы нәтиже!")
+            st.success("🏆 Өте жақсы нәтиже!")
+            st.balloons()
         elif average >= 70:
-            st.info("Жақсы нәтиже!")
+            st.info("👏 Жақсы нәтиже!")
         elif average >= 50:
-            st.warning("Қанағаттанарлық нәтиже.")
+            st.warning("Қанағаттанарлық нәтиже")
         else:
-            st.error("Үлгерімді жақсарту қажет.")
+            st.error("Үлгерімді жақсарту қажет")
+
+        st.subheader("📊 Пәндер бойынша көрсеткіш")
+        st.bar_chart({
+            "Математика": math,
+            "Python": python,
+            "Web": web
+        })
+
+st.divider()
+st.caption("© 2026 | SYRYM STUDENT SYSTEM")
