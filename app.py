@@ -38,7 +38,7 @@ st.title("🎓 Student Dashboard 2.0")
 st.write("Біліміңді бағала, болашағыңды қалыптастыр!")
 st.divider()
 
-name = st.text_input("👤 Студенттің аты-жөні")
+name = st.text_input("👤 FFFF аты-жөні")
 
 col1, col2, col3 = st.columns(3)
 
